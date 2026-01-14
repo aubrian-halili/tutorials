@@ -308,18 +308,45 @@ For real applications, you'll want to store data. Popular choices:
 
 **When to use:** Quick prototypes, simple APIs, when you want minimal configuration.
 
+### Option 6: EKS (Elastic Kubernetes Service)
+
+**What is it?** AWS's managed Kubernetes service for running containerized applications using Kubernetes orchestration.
+
+Kubernetes is an open-source container orchestration platform that automates deployment, scaling, and management of containerized applications. Think of it as a sophisticated conductor managing an orchestra of containers.
+
+**Pros:**
+- Industry-standard orchestration (portable across clouds)
+- Powerful scaling and self-healing capabilities
+- Excellent for complex microservices architectures
+- Large ecosystem of tools and extensions
+- Great for teams already using Kubernetes
+- Fine-grained control over container orchestration
+
+**Cons:**
+- Steep learning curve (most complex option)
+- Requires understanding of Kubernetes concepts (pods, services, deployments)
+- More expensive than simpler options
+- Overkill for simple APIs
+- Requires dedicated management and monitoring
+
+**When to use:** Large-scale enterprise applications, complex microservices, multi-cloud strategies, when you need maximum portability, or when you already have Kubernetes expertise.
+
+**Note for beginners:** Kubernetes is powerful but complex. If you're just starting out with AWS and REST APIs, it's better to begin with Lambda or App Runner and graduate to Kubernetes only when you have specific needs that simpler services can't meet.
+
 ---
 
 ## Comparison Table
 
-| Feature | Lambda + API Gateway | EC2 | ECS/Fargate | Elastic Beanstalk | App Runner |
-|---------|---------------------|-----|-------------|-------------------|------------|
-| **Ease of Setup** | ⭐⭐⭐⭐⭐ | ⭐⭐ | ⭐⭐⭐ | ⭐⭐⭐⭐ | ⭐⭐⭐⭐⭐ |
-| **Cost (Low Traffic)** | ⭐⭐⭐⭐⭐ | ⭐⭐ | ⭐⭐⭐ | ⭐⭐ | ⭐⭐⭐ |
-| **Scalability** | ⭐⭐⭐⭐⭐ | ⭐⭐ | ⭐⭐⭐⭐ | ⭐⭐⭐⭐ | ⭐⭐⭐⭐⭐ |
-| **Flexibility** | ⭐⭐⭐ | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⭐ | ⭐⭐⭐ | ⭐⭐⭐ |
-| **No Cold Starts** | ❌ | ✅ | ✅ | ✅ | ✅ |
-| **Serverless** | ✅ | ❌ | ✅ | ❌ | ✅ |
+| Feature | Lambda + API Gateway | EC2 | ECS/Fargate | Elastic Beanstalk | App Runner | EKS (Kubernetes) |
+|---------|---------------------|-----|-------------|-------------------|------------|------------------|
+| **Ease of Setup** | ⭐⭐⭐⭐⭐ | ⭐⭐ | ⭐⭐⭐ | ⭐⭐⭐⭐ | ⭐⭐⭐⭐⭐ | ⭐ |
+| **Cost (Low Traffic)** | ⭐⭐⭐⭐⭐ | ⭐⭐ | ⭐⭐⭐ | ⭐⭐ | ⭐⭐⭐ | ⭐⭐ |
+| **Scalability** | ⭐⭐⭐⭐⭐ | ⭐⭐ | ⭐⭐⭐⭐ | ⭐⭐⭐⭐ | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⭐⭐ |
+| **Flexibility** | ⭐⭐⭐ | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⭐ | ⭐⭐⭐ | ⭐⭐⭐ | ⭐⭐⭐⭐⭐ |
+| **No Cold Starts** | ❌ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| **Serverless** | ✅ | ❌ | ✅ | ❌ | ✅ | ❌ |
+| **Learning Curve** | Low | Medium | Medium | Low | Low | Very High |
+| **Best For** | Small-Medium | Legacy Apps | Microservices | Web Apps | Prototypes | Enterprise |
 
 ---
 
@@ -349,6 +376,17 @@ For real applications, you'll want to store data. Popular choices:
 - You're building a prototype
 - You have a containerized app
 - You don't need advanced configurations
+
+### Choose EKS (Kubernetes) if:
+- You're building large-scale enterprise applications
+- You need to run complex microservices architectures
+- You require multi-cloud or hybrid-cloud portability
+- Your team already has Kubernetes expertise
+- You need advanced orchestration features (service mesh, complex deployments)
+- You're managing dozens or hundreds of services
+- You need fine-grained control over container networking and storage
+
+**Important:** If you're new to AWS and REST APIs, start with Lambda or App Runner first. Kubernetes has significant complexity and is best adopted when simpler solutions no longer meet your needs.
 
 ---
 
@@ -389,11 +427,21 @@ For real applications, you'll want to store data. Popular choices:
 
 ## Useful Resources
 
+### General AWS
+- [AWS Free Tier](https://aws.amazon.com/free/)
+- [AWS Documentation](https://docs.aws.amazon.com/)
+
+### Lambda & Serverless
 - [AWS Lambda Documentation](https://docs.aws.amazon.com/lambda/)
 - [API Gateway Documentation](https://docs.aws.amazon.com/apigateway/)
-- [AWS Free Tier](https://aws.amazon.com/free/)
 - [AWS SAM (Serverless Application Model)](https://aws.amazon.com/serverless/sam/)
 - [Serverless Framework](https://www.serverless.com/)
+
+### Containers & Kubernetes
+- [Amazon ECS Documentation](https://docs.aws.amazon.com/ecs/)
+- [Amazon EKS Documentation](https://docs.aws.amazon.com/eks/)
+- [Kubernetes Official Documentation](https://kubernetes.io/docs/)
+- [AWS App Runner Documentation](https://docs.aws.amazon.com/apprunner/)
 
 ---
 
